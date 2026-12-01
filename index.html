@@ -5,341 +5,534 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Refund, Return &amp; Cancellation Policy | Astrowala.com</title>
 <meta name="description" content="Refund, Return & Cancellation Policy for astrology consultations and spiritual products purchased on Astrowala.com.">
+<link rel="icon" href="https://astrowala.com/assets/brand/cropped-logo-for-website.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1f1b2e;
-    --muted:#5b5670;
-    --bg:#faf7f2;
+    --ink:#0f4161;
+    --ink-deep:#031b32;
+    --muted:#527487;
+    --paper:#f8fdff;
     --card:#ffffff;
-    --line:#ece6dc;
-    --brand:#2b1d5c;
-    --brand-2:#3d2a7a;
-    --accent:#d9822b;
-    --accent-soft:#fdf1e3;
-    --warn:#a8331f;
-    --warn-soft:#fdeceb;
+    --line:rgb(15 65 97 / 14%);
+    --blue:#00b2ff;
+    --blue-bright:#46c8ff;
+    --blue-pale:#c1edff;
+    --blue-dark:#006f9f;
+    --cyan-50:#e9f8ff;
+    --cyan-100:#d1f1ff;
+    --warn:#b3261e;
+    --warn-soft:#fdecea;
+    --shadow:0 22px 60px rgb(15 65 97 / 12%);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --sans:"Manrope","Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;
+    --header-h:82px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 24px)}
   body{
     margin:0;
-    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-family:var(--sans);
     color:var(--ink);
-    background:var(--bg);
+    background:var(--paper);
     line-height:1.7;
     font-size:16px;
+    text-rendering:optimizeLegibility;
   }
-  a{color:var(--brand-2)}
-  a:hover{color:var(--accent)}
+  a{color:var(--blue-dark)}
+  a:hover{color:var(--blue)}
+  .container{width:min(1180px,100% - 48px);margin-inline:auto}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* Header */
-  .hero{
-    background:radial-gradient(1200px 400px at 80% -10%, #5a3fa8 0%, transparent 60%),
-               linear-gradient(135deg,var(--brand) 0%, #1a1238 100%);
-    color:#fff;
-    padding:56px 20px 64px;
-    position:relative;
-    overflow:hidden;
+  /* ===== Header ===== */
+  .site-header{
+    position:fixed;inset:0 0 auto;z-index:100;color:#fff;
+    background:rgb(3 27 50 / 92%);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-bottom:1px solid rgb(255 255 255 / 12%);
   }
-  .hero::after{
-    content:"";
-    position:absolute;inset:0;
-    background-image:radial-gradient(#ffffff55 1px, transparent 1.5px);
-    background-size:38px 38px;
-    opacity:.25;
-    pointer-events:none;
+  .header-inner{
+    width:min(1320px,100% - 48px);min-height:var(--header-h);margin-inline:auto;
+    display:flex;align-items:center;justify-content:space-between;gap:30px;
   }
-  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
-  .brand{
-    display:inline-flex;align-items:center;gap:10px;
-    font-weight:700;letter-spacing:.5px;font-size:15px;
-    color:#f5d9b8;text-decoration:none;
+  .brand img{width:182px;height:auto;display:block}
+  .primary-nav{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:clamp(22px,3vw,46px)}
+  .primary-nav ul{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);margin:0;padding:0;list-style:none}
+  .primary-nav li a{
+    display:block;position:relative;padding:28px 0;
+    color:rgb(255 255 255 / 80%);text-decoration:none;font-size:.84rem;font-weight:700;
   }
-  .brand-mark{
-    width:30px;height:30px;border-radius:50%;
-    background:conic-gradient(from 0deg,var(--accent),#f5c47a,var(--accent));
-    display:grid;place-items:center;color:var(--brand);font-size:16px;
+  .primary-nav li a::after{
+    content:"";position:absolute;left:0;right:0;bottom:20px;height:2px;
+    background:var(--blue);transform:scaleX(0);transition:transform .18s;
   }
-  .hero h1{
-    margin:18px 0 10px;
-    font-size:clamp(28px,4.5vw,42px);
-    line-height:1.2;
-    font-weight:700;
+  .primary-nav li a:hover{color:#fff}
+  .primary-nav li a:hover::after{transform:scaleX(1)}
+  .nav-actions{display:flex;align-items:center;gap:14px}
+  .nav-sign-in{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;
+    color:var(--blue-pale);font-size:.84rem;font-weight:700;text-decoration:none;
   }
-  .hero p{margin:0;max-width:720px;color:#ddd6f3;font-size:17px}
+  .nav-sign-in:hover{color:#fff;background:rgb(70 200 255 / 10%)}
+  .button{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:42px;min-width:104px;padding:10px 18px;border-radius:12px;
+    border:1px solid var(--blue-bright);background:var(--blue);color:var(--ink);
+    font-size:.84rem;font-weight:800;line-height:1;text-decoration:none;
+    transition:transform .18s,background .18s;
+  }
+  .button:hover{transform:translateY(-2px);background:var(--blue-bright);color:#0b354f}
+  .menu-toggle{
+    display:none;width:44px;height:44px;border-radius:12px;cursor:pointer;
+    border:1px solid rgb(70 200 255 / 28%);background:rgb(70 200 255 / 8%);
+    flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  }
+  .menu-toggle span:not(.sr-only){display:block;width:18px;height:2px;background:var(--blue-pale);border-radius:2px}
 
-  /* Layout */
-  .wrap{
-    max-width:1100px;margin:-32px auto 0;padding:0 20px 60px;
-    display:grid;grid-template-columns:260px 1fr;gap:28px;
-    position:relative;z-index:2;
+  /* ===== Hero ===== */
+  .page-hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:#0f4161 url(https://astrowala.com/assets/brand/bg.jpg) 50% 46%/cover;
+    min-height:460px;padding:160px 0 76px;display:grid;align-items:end;
   }
+  .page-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(3 27 50 / 96%),rgb(3 27 50 / 48%))}
+  .page-hero::after{
+    content:"";position:absolute;width:520px;height:520px;right:-80px;bottom:-230px;border-radius:50%;
+    border:1px solid rgb(255 255 255 / 18%);
+    box-shadow:0 0 0 70px rgb(255 255 255 / 3%),0 0 0 140px rgb(255 255 255 / 3%);
+  }
+  .page-hero-content{position:relative;z-index:1}
+  .eyebrow{
+    margin:0 0 12px;color:var(--blue-dark);
+    font-size:.72rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;
+  }
+  .eyebrow-light{color:var(--blue-pale)}
+  h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;line-height:1.04;margin-top:0}
+  .page-hero h1{margin:0 0 18px;font-size:clamp(2.7rem,5.6vw,5.2rem);max-width:980px}
+  .page-hero p.lead{margin:0;max-width:720px;color:rgb(255 255 255 / 74%);font-size:clamp(1.02rem,.98vw,1.1rem);line-height:1.76}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+    background:rgb(70 200 255 / 10%);border:1px solid rgb(70 200 255 / 28%);
+    color:var(--blue-pale);font-size:.8rem;font-weight:700;
+  }
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+
+  /* ===== Layout ===== */
+  .policy{padding:80px 0 96px}
+  .policy-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:start}
+
   .toc{
-    position:sticky;top:20px;align-self:start;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:20px;
-    box-shadow:0 6px 24px rgba(43,29,92,.06);
+    position:sticky;top:calc(var(--header-h) + 24px);
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:24px 18px;box-shadow:var(--shadow);
   }
-  .toc h2{
-    margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);
-  }
+  .toc .eyebrow{padding:0 10px}
   .toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
   .toc li{counter-increment:toc}
   .toc a{
-    display:flex;gap:10px;padding:7px 8px;border-radius:8px;
-    text-decoration:none;color:var(--ink);font-size:14px;line-height:1.4;
+    display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;
+    color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;line-height:1.35;
+    transition:background .18s,color .18s;
   }
   .toc a::before{
-    content:counter(toc);
-    flex:0 0 22px;height:22px;border-radius:50%;
-    background:var(--accent-soft);color:var(--accent);
-    font-size:12px;font-weight:700;display:grid;place-items:center;
+    content:counter(toc,decimal-leading-zero);
+    flex:0 0 34px;height:26px;border-radius:999px;display:grid;place-items:center;
+    background:var(--cyan-50);color:var(--blue-dark);font-size:.72rem;font-weight:800;
+    transition:background .18s,color .18s;
   }
-  .toc a:hover{background:#f6f2fb;color:var(--brand-2)}
+  .toc a:hover,.toc a.is-active{background:var(--cyan-50);color:var(--ink)}
+  .toc a:hover::before,.toc a.is-active::before{background:var(--ink);color:#fff}
 
-  main{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:36px 40px;
-    box-shadow:0 6px 24px rgba(43,29,92,.06);
-  }
   .intro{
-    font-size:16.5px;color:var(--ink);
-    border-left:4px solid var(--accent);
-    background:var(--accent-soft);
-    padding:16px 20px;border-radius:0 10px 10px 0;margin:0 0 28px;
-  }
-  section{padding-top:8px;margin-bottom:34px;scroll-margin-top:20px}
-  section:last-child{margin-bottom:0}
-  section h2{
-    display:flex;align-items:baseline;gap:12px;
-    font-size:22px;line-height:1.35;color:var(--brand);
-    margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);
-  }
-  .num{
-    flex:0 0 auto;
-    background:var(--brand);color:#fff;
-    width:32px;height:32px;border-radius:9px;
-    display:inline-grid;place-items:center;font-size:15px;
-    transform:translateY(-2px);
-  }
-  .tag{
-    font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-    background:var(--warn-soft);color:var(--warn);
-    padding:3px 9px;border-radius:999px;white-space:nowrap;
-  }
-  main ul, main ol{padding-left:22px;margin:8px 0}
-  main li{margin:8px 0}
-  main li > ul, main li > ol{margin-top:6px}
-  .term{font-weight:700;color:var(--brand)}
-  ol.alpha{list-style:decimal}
-  .placeholder{
-    background:#fff3c4;border:1px dashed #d4a500;border-radius:4px;padding:0 4px;
+    margin:0 0 32px;padding:26px 30px;border-radius:18px;
+    background:linear-gradient(135deg,var(--cyan-50),#fff);
+    border:1px solid var(--cyan-100);border-left:4px solid var(--blue);
+    font-size:1.04rem;
   }
 
-  .contact{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;
-    margin-top:14px;
+  .policy-card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:38px 42px;margin-bottom:24px;box-shadow:0 10px 30px rgb(15 65 97 / 6%);
   }
+  .policy-card:last-child{margin-bottom:0}
+  .card-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .num{
+    flex:0 0 auto;min-width:52px;height:34px;padding:0 14px;border-radius:999px;
+    display:inline-grid;place-items:center;
+    background:var(--ink);color:#fff;font-size:.86rem;font-weight:800;
+    box-shadow:0 0 0 4px var(--cyan-50);margin-top:4px;
+  }
+  .card-head .eyebrow{margin-bottom:6px}
+  .card-head h2{margin:0;font-size:clamp(1.6rem,2.3vw,2.1rem);line-height:1.15;color:var(--ink)}
+  .tag{
+    display:inline-block;margin-top:10px;
+    font-family:var(--sans);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--warn-soft);color:var(--warn);padding:5px 12px;border-radius:999px;
+  }
+
+  .policy-card ul,.policy-card ol{margin:8px 0;padding-left:22px}
+  .policy-card > ul{list-style:none;padding:0;margin:0}
+  .policy-card > ul > li{
+    position:relative;padding:14px 0 14px 28px;margin:0;
+    border-bottom:1px dashed var(--line);
+  }
+  .policy-card > ul > li:last-child{border-bottom:none;padding-bottom:0}
+  .policy-card > ul > li::before{
+    content:"";position:absolute;left:4px;top:24px;width:9px;height:9px;transform:rotate(45deg);
+    background:var(--blue);border-radius:2px;
+  }
+  .policy-card li li{margin:6px 0;color:#1d4d6c}
+  .policy-card li li::marker{color:var(--blue-dark);font-weight:700}
+  .term{font-weight:800;color:var(--ink)}
+  strong{font-weight:700}
+  .placeholder{background:#fff3c4;border:1px dashed #d4a500;border-radius:4px;padding:0 4px}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
   .contact-card{
-    border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfbff;
+    border:1px solid var(--cyan-100);border-radius:16px;padding:18px 20px;
+    background:linear-gradient(160deg,var(--cyan-50),#fff 70%);
   }
-  .contact-card .label{
-    font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:600;
-  }
-  .contact-card .value{margin-top:4px;font-weight:600;word-break:break-word}
+  .contact-card .label{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:800}
+  .contact-card .value{margin-top:6px;font-weight:700;word-break:break-word}
   .contact-card a{text-decoration:none}
 
-  footer{
-    text-align:center;color:var(--muted);font-size:14px;padding:0 20px 40px;
+  /* ===== Footer ===== */
+  .site-footer{
+    color:#fff;padding:40px 0;
+    background:radial-gradient(circle at 84% 0,rgb(0 178 255 / 13%),transparent 28%),var(--ink);
+    border-top:1px solid rgb(70 200 255 / 18%);
   }
+  .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  .footer-inner img{width:150px;height:auto;display:block}
+  .footer-inner p{margin:0;color:rgb(255 255 255 / 70%);font-size:.88rem}
+  .footer-inner a{color:var(--blue-pale);text-decoration:none}
+  .footer-inner a:hover{color:#fff}
 
-  @media (max-width:860px){
-    .wrap{grid-template-columns:1fr;margin-top:-24px}
+  /* ===== Responsive ===== */
+  @media (max-width:1080px){
+    :root{--header-h:72px}
+    .menu-toggle{display:inline-flex}
+    .primary-nav{
+      display:none;position:absolute;top:var(--header-h);left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 26px;
+      background:var(--ink);max-height:calc(100svh - var(--header-h));overflow-y:auto;
+    }
+    .primary-nav.is-open{display:flex}
+    .primary-nav ul{display:block}
+    .primary-nav li a{padding:15px 0;font-size:1rem;border-bottom:1px solid rgb(255 255 255 / 10%)}
+    .primary-nav li a::after{display:none}
+    .nav-actions{justify-content:space-between;padding-top:20px}
+    .brand img{width:154px}
+  }
+  @media (max-width:900px){
+    .policy{padding:48px 0 72px}
+    .policy-grid{grid-template-columns:1fr;gap:24px}
     .toc{position:static}
-    main{padding:26px 20px}
-    section h2{font-size:19px}
+    .policy-card{padding:26px 22px}
+    .card-head{gap:14px}
+    .page-hero{min-height:420px;padding:130px 0 56px}
+  }
+  @media (max-width:560px){
+    .container,.header-inner{width:calc(100% - 32px)}
+    .card-head{flex-direction:column;gap:10px}
+    .intro{padding:20px}
   }
   @media print{
-    .hero{background:#fff;color:#000;padding:20px 0}
-    .hero::after,.toc{display:none}
-    .hero p{color:#333}
-    .wrap{display:block;margin:0}
-    main{border:none;box-shadow:none;padding:0}
+    .site-header,.toc,.page-hero::after,.page-hero-shade{display:none}
+    .page-hero{background:#fff;color:#000;min-height:0;padding:0 0 20px}
+    .page-hero p.lead,.chip{color:#333}
+    .policy{padding:0}
+    .policy-grid{display:block}
+    .policy-card{box-shadow:none;break-inside:avoid-page}
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-inner">
-    <a class="brand" href="https://astrowala.com/"><span class="brand-mark">✦</span>ASTROWALA.COM</a>
-    <h1>Refund, Return &amp; Cancellation Policy</h1>
-    <p>Terms governing bookings, purchases, cancellations, returns, replacements and refund claims on Astrowala.com.</p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://astrowala.com/" aria-label="Astrowala home">
+      <img src="https://astrowala.com/assets/brand/cropped-logo-for-website.png" alt="Astrowala">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="sr-only">Open menu</span><span></span><span></span><span></span>
+    </button>
+    <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="https://astrowala.com/">Home</a></li>
+        <li><a href="https://astrowala.com/courses">Courses</a></li>
+        <li><a href="https://astrowala.com/products">Products</a></li>
+        <li><a href="https://astrowala.com/about">About</a></li>
+        <li><a href="https://astrowala.com/services">Services</a></li>
+        <li><a href="https://astrowala.com/blog">Blog</a></li>
+        <li><a href="https://astrowala.com/contact-us">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="nav-sign-in" href="https://astrowala.world/login">Sign in</a>
+        <a class="button" href="https://astrowala.world/signup">Sign up</a>
+      </div>
+    </nav>
   </div>
 </header>
 
-<div class="wrap">
-  <nav class="toc" aria-label="Contents">
-    <h2>On this page</h2>
-    <ol>
-      <li><a href="#consultations">Astrology Consultations &amp; Advisory Services</a></li>
-      <li><a href="#products">Products &amp; Spiritual Items</a></li>
-      <li><a href="#unboxing">Mandatory Unboxing Video</a></li>
-      <li><a href="#warranty">No Guarantee or Warranty</a></li>
-      <li><a href="#cancellations">Order Cancellations &amp; Refunds</a></li>
-      <li><a href="#law">Governing Law &amp; Jurisdiction</a></li>
-      <li><a href="#contact">Policy Updates &amp; Contact</a></li>
-    </ol>
-  </nav>
+<section class="page-hero">
+  <div class="page-hero-shade"></div>
+  <div class="container page-hero-content">
+    <p class="eyebrow eyebrow-light">Astrowala Policies</p>
+    <h1>Refund, Return &amp; Cancellation Policy</h1>
+    <p class="lead">Terms governing bookings, purchases, cancellations, returns, replacements and refund claims on Astrowala.com.</p>
+    <div class="hero-meta">
+      <span class="chip">Consultations</span>
+      <span class="chip">Products &amp; Spiritual Items</span>
+      <span class="chip">Unboxing Video Claims</span>
+    </div>
+  </div>
+</section>
 
-  <main>
-    <p class="intro">
-      This <strong>Refund, Return &amp; Cancellation Policy</strong> ("Policy") governs all bookings, purchases, cancellations, returns, replacements, and refund claims made on <strong>Astrowala.com</strong> ("we," "our," or "us"). By accessing <strong>Astrowala.com</strong>, booking a consultation, or placing an order for any product, you ("Customer," "you," or "your") agree to be bound by the terms set forth below.
-    </p>
+<div class="policy">
+  <div class="container policy-grid">
+    <nav class="toc" aria-label="Contents">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#consultations">Astrology Consultations &amp; Advisory Services</a></li>
+        <li><a href="#products">Products &amp; Spiritual Items</a></li>
+        <li><a href="#unboxing">Mandatory Unboxing Video</a></li>
+        <li><a href="#warranty">No Guarantee or Warranty</a></li>
+        <li><a href="#cancellations">Order Cancellations &amp; Refunds</a></li>
+        <li><a href="#law">Governing Law &amp; Jurisdiction</a></li>
+        <li><a href="#contact">Policy Updates &amp; Contact</a></li>
+      </ol>
+    </nav>
 
-    <!-- 1 -->
-    <section id="consultations">
-      <h2><span class="num">1</span><span>Astrology Consultations &amp; Advisory Services <span class="tag">Strictly Non-Refundable</span></span></h2>
-      <ul>
-        <li><span class="term">Zero Refund Rule:</span> All payments made toward astrology consultations, kundli/birth chart analysis, numerology, vastu guidance, matchmaking/kundli milan, muhurat selection, remedy recommendations, or personalized reports are <strong>100% non-refundable</strong> once payment is completed and the booking is confirmed.</li>
-        <li><span class="term">Personalized &amp; Interpretive Nature of Services:</span> Astrological analysis and spiritual guidance involve dedicated time, preparation, and subjective interpretation by the astrologer. Refunds, chargebacks, or fee adjustments will not be granted due to:
-          <ul>
-            <li>Disagreement with astrological interpretations, timelines, or predictions;</li>
-            <li>Unfulfilled personal expectations or changes in personal circumstances after booking; or</li>
-            <li>A customer's decision not to act upon remedies or guidance provided.</li>
-          </ul>
-        </li>
-        <li><span class="term">Digital / Written Reports:</span> Once a personalized kundli, report, or remedy note has been generated, shared, or dispatched (via email, WhatsApp, or account dashboard), no cancellation or refund is permitted under any circumstances.</li>
-        <li><span class="term">Rescheduling Policy:</span>
-          <ul>
-            <li>Live consultation rescheduling requests must be submitted at least <strong>72 hours</strong> before the scheduled appointment time, subject to slot availability.</li>
-            <li>Each booking may be rescheduled a maximum of <strong>2 time(s)</strong>.</li>
-          </ul>
-        </li>
-        <li><span class="term">Late Arrival &amp; No-Shows:</span>
-          <ul>
-            <li>If you join a scheduled call or session late, the session may still end at its originally scheduled closing time to respect subsequent appointments.</li>
-            <li>If you fail to attend or respond within <strong>2 to 5 minutes</strong> of the scheduled start time without prior approved rescheduling, the session will be treated as completed/forfeited without any refund or credit.</li>
-          </ul>
-        </li>
-        <li><span class="term">Unforeseen Unavailability on Our Side:</span> If a scheduled consultation cannot take place due to a technical failure on our end or emergency unavailability of the astrologer, we will offer a <strong>rescheduled slot</strong> (or alternative arrangement at our discretion) without extra charge; no refund will be given for this reason.</li>
-      </ul>
-    </section>
+    <main>
+      <p class="intro">
+        This <strong>Refund, Return &amp; Cancellation Policy</strong> ("Policy") governs all bookings, purchases, cancellations, returns, replacements, and refund claims made on <strong>Astrowala.com</strong> ("we," "our," or "us"). By accessing <strong>Astrowala.com</strong>, booking a consultation, or placing an order for any product, you ("Customer," "you," or "your") agree to be bound by the terms set forth below.
+      </p>
 
-    <!-- 2 -->
-    <section id="products">
-      <h2><span class="num">2</span><span>Products &amp; Spiritual Items (Product-Specific Return Policy)</span></h2>
-      <ul>
-        <li><span class="term">Eligibility Varies From Product to Product:</span> Return and refund eligibility for physical products sold on <strong>Astrowala.com</strong>—including gemstones, rudraksha, yantras, malas, bracelets, idols, puja samagri, incense/dhoop, or other spiritual/lifestyle items—<strong>varies depending on the specific product</strong>.</li>
-        <li><span class="term">Check Product Page Before Ordering:</span> Please check the individual product listing prior to purchase to verify whether that specific item is marked <strong>Returnable</strong> or <strong>Non-Returnable</strong> (or subject to special conditions).</li>
-        <li><span class="term">Categories That Are Generally Non-Returnable:</span> Unless an item arrives damaged, defective, or incorrect and is backed by valid unboxing video proof (see <a href="#unboxing">Section 3</a>), the following items are <strong>non-returnable</strong>:
-          <ol class="alpha">
-            <li>Products explicitly marked <strong>"Non-Returnable"</strong> on the product page;</li>
-            <li>Items that have been <strong>energized, consecrated, abhishekam-performed, or customized/personalized</strong> for a specific person, birth detail, name, or intention;</li>
-            <li><strong>Opened, used, worn, washed, altered, or tampered</strong> items, or items where protective seals/packaging have been broken;</li>
-            <li><strong>Consumable, perishable, or hygiene-sensitive items</strong> (such as oils, tilak/sindoor, incense, herbs, camphor, or food/puja offerings); and</li>
-            <li><strong>Discounted, clearance, or promotional final-sale items</strong> (if designated as final sale at checkout).</li>
-          </ol>
-        </li>
-        <li><span class="term">Conditions for Eligible ("Returnable") Products:</span> Where a product is explicitly eligible for return:
-          <ul>
-            <li>The return request must be raised within <strong>3 to 5 calendar days</strong> from the date of delivery (as recorded by the courier tracking log).</li>
-            <li>The item must be <strong>completely unused, unworn, unwashed, scratch-less, non-broken and unaltered</strong>, in its <strong>original condition</strong> with all original tags, certificates/lab reports (if supplied), manuals, pouches, boxes, and freebies/complimentary gifts intact.</li>
-            <li>Returned items that fail physical quality inspection upon receipt may be rejected and sent back to you.</li>
-            <li>If a refund is approved for a product (if applicable), the refund will be issued only once the product reaches our warehouse and passes quality checks.</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 3 -->
-    <section id="unboxing">
-      <h2><span class="num">3</span><span>Mandatory Unboxing Video Requirement for All Claims</span></h2>
-      <ul>
-        <li><span class="term">Strict Requirement:</span> A <strong>clear, continuous, unedited unboxing video is mandatory</strong> if a customer wishes to make <strong>any claim</strong> regarding an order—including claims for:
-          <ul>
-            <li>Physical damage or breakage during transit;</li>
-            <li>Missing items or incomplete parcel contents;</li>
-            <li>Wrong product, wrong variant, or wrong item delivered; or</li>
-            <li>Any other delivery discrepancy.</li>
-          </ul>
-        </li>
-        <li><span class="term">Mandatory Standards for the Unboxing Video:</span> To be accepted as valid proof, the video must meet all of the following criteria:
-          <ol>
-            <li><strong>Recorded From Start to Finish:</strong> Must be filmed continuously from before the outer package is opened until the entire contents are fully revealed—<strong>no cuts, pauses, edits, speed-ups, or post-recording splicing</strong>.</li>
-            <li><strong>Intact Outer Packaging Shown First:</strong> Must clearly show the sealed outer parcel/box/mailer from all sides before opening, with the <strong>shipping label, tracking/airway bill number, and intact tamper seals</strong> clearly legible.</li>
-            <li><strong>Clear View of Contents &amp; Issue:</strong> Must show the seal being cut/opened and clearly display every item inside, including any damage, defect, or discrepancy in real time.</li>
-          </ol>
-        </li>
-        <li><span class="term">Claims Without a Valid Unboxing Video:</span> Any claim, refund request, or replacement request submitted <strong>without a proper, continuous unboxing video</strong> (or with suspiciously edited/incomplete footage) <strong>may be summarily rejected</strong>.</li>
-        <li><span class="term">Claim Reporting Window:</span> All unboxing video claims must be reported within <strong><span class="placeholder">[Insert Timeframe, e.g., 24 to 48]</span> hours</strong> of delivery, along with your <strong>Order ID</strong>, clear photographs (if helpful), and the full unboxing video.</li>
-      </ul>
-    </section>
-
-    <!-- 4 -->
-    <section id="warranty">
-      <h2><span class="num">4</span><span>No Guarantee or Warranty Disclaimer</span></h2>
-      <ul>
-        <li><span class="term">No Product Guarantee or Warranty:</span> <strong>Astrowala.com provides NO guarantee, warranty, representation, or assurance of any kind</strong>—whether express, implied, statutory, or otherwise—for any product sold on the website.</li>
-        <li><span class="term">No Commercial or Performance Warranty:</span> We do not offer manufacturer/commercial warranties, longevity guarantees, color/clarity/grain guarantees (beyond natural variation inherent in natural/handcrafted materials), or replacement guarantees after delivery unless explicitly stated in writing by us.</li>
-        <li><span class="term">No Guarantee of Spiritual, Astrological, or Life Outcomes:</span> Gemstones, rudraksha, yantras, malas, and spiritual items are offered in alignment with traditional astrological and devotional practices. We make <strong>no guarantee or promise</strong> regarding specific results in career, finance, wealth, business, health, relationships, peace of mind, or worldly outcomes. Nothing on <strong>Astrowala.com</strong> constitutes medical, legal, financial, or psychiatric advice.</li>
-      </ul>
-    </section>
-
-    <!-- 5 -->
-    <section id="cancellations">
-      <h2><span class="num">5</span><span>Order Cancellations &amp; Refund Processing</span></h2>
-      <ul>
-        <li><span class="term">Order Cancellation Before Dispatch:</span> Requests to cancel a product order may be considered only if the order has <strong>not yet been packed or handed over to the courier partner</strong>. Once dispatched, orders cannot be cancelled mid-transit; any return thereafter is governed by <a href="#products">Sections 2</a> and <a href="#unboxing">3</a>.</li>
-        <li><span class="term">Refund Method &amp; Timeline:</span> When a refund is approved under a valid returnable product policy or an approved claim with mandatory unboxing video verification:
-          <ul>
-            <li>Refunds are issued solely to the <strong>original payment method</strong> used at checkout (UPI, card, net banking, wallet, etc.), unless otherwise agreed in writing.</li>
-            <li>Approved refunds are typically initiated within <strong>5 to 10 business days</strong> after receipt and inspection of the returned item or verification of the claim. Actual credit reflection in your bank/payment account depends on your bank or payment gateway processing times.</li>
-          </ul>
-        </li>
-        <li><span class="term">Non-Refundable Charges:</span> Delivery/shipping charges, cash-on-delivery (COD) handling fees (if any), payment gateway fees, GST, transaction fees, UPI charges and return shipping costs (where applicable) may be deducted or non-refundable, as communicated during claim or return resolution.</li>
-      </ul>
-    </section>
-
-    <!-- 6 -->
-    <section id="law">
-      <h2><span class="num">6</span><span>Governing Law &amp; Exclusive Jurisdiction (Jalandhar Courts)</span></h2>
-      <ul>
-        <li><span class="term">Governing Law:</span> This Policy, all consultations and product transactions on <strong>Astrowala.com</strong>, and any dispute or claim arising out of or relating to them shall be governed by and construed in accordance with the <strong>laws of India</strong>.</li>
-        <li><span class="term">Exclusive Jurisdiction at Jalandhar:</span> All legal proceedings, claims, suits, or disputes arising out of or connected with <strong>Astrowala.com</strong>, its services, or its products shall be subject to the <strong>exclusive jurisdiction of the competent courts located at Jalandhar, Punjab, India</strong>.</li>
-      </ul>
-    </section>
-
-    <!-- 7 -->
-    <section id="contact">
-      <h2><span class="num">7</span><span>Policy Updates &amp; Contact Information</span></h2>
-      <ul>
-        <li><span class="term">Amendments:</span> We reserve the right to update, modify, or revise this Policy at any time without prior individual notice. The updated version takes effect upon posting on <strong>Astrowala.com</strong> with the revised "Last Updated" date.</li>
-        <li><span class="term">Contact Details for Support &amp; Claims:</span></li>
-      </ul>
-      <div class="contact">
-        <div class="contact-card">
-          <div class="label">Brand / Website</div>
-          <div class="value"><a href="https://astrowala.com/">Astrowala.com</a></div>
+      <!-- 1 -->
+      <section id="consultations" class="policy-card">
+        <div class="card-head">
+          <span class="num">01</span>
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2>Astrology Consultations &amp; Advisory Services</h2>
+            <span class="tag">Strictly Non-Refundable</span>
+          </div>
         </div>
-        <div class="contact-card">
-          <div class="label">Support Email</div>
-          <div class="value"><a href="mailto:astrowala3@gmail.com">astrowala3@gmail.com</a></div>
+        <ul>
+          <li><span class="term">Zero Refund Rule:</span> All payments made toward astrology consultations, kundli/birth chart analysis, numerology, vastu guidance, matchmaking/kundli milan, muhurat selection, remedy recommendations, or personalized reports are <strong>100% non-refundable</strong> once payment is completed and the booking is confirmed.</li>
+          <li><span class="term">Personalized &amp; Interpretive Nature of Services:</span> Astrological analysis and spiritual guidance involve dedicated time, preparation, and subjective interpretation by the astrologer. Refunds, chargebacks, or fee adjustments will not be granted due to:
+            <ul>
+              <li>Disagreement with astrological interpretations, timelines, or predictions;</li>
+              <li>Unfulfilled personal expectations or changes in personal circumstances after booking; or</li>
+              <li>A customer's decision not to act upon remedies or guidance provided.</li>
+            </ul>
+          </li>
+          <li><span class="term">Digital / Written Reports:</span> Once a personalized kundli, report, or remedy note has been generated, shared, or dispatched (via email, WhatsApp, or account dashboard), no cancellation or refund is permitted under any circumstances.</li>
+          <li><span class="term">Rescheduling Policy:</span>
+            <ul>
+              <li>Live consultation rescheduling requests must be submitted at least <strong>72 hours</strong> before the scheduled appointment time, subject to slot availability.</li>
+              <li>Each booking may be rescheduled a maximum of <strong>2 time(s)</strong>.</li>
+            </ul>
+          </li>
+          <li><span class="term">Late Arrival &amp; No-Shows:</span>
+            <ul>
+              <li>If you join a scheduled call or session late, the session may still end at its originally scheduled closing time to respect subsequent appointments.</li>
+              <li>If you fail to attend or respond within <strong>2 to 5 minutes</strong> of the scheduled start time without prior approved rescheduling, the session will be treated as completed/forfeited without any refund or credit.</li>
+            </ul>
+          </li>
+          <li><span class="term">Unforeseen Unavailability on Our Side:</span> If a scheduled consultation cannot take place due to a technical failure on our end or emergency unavailability of the astrologer, we will offer a <strong>rescheduled slot</strong> (or alternative arrangement at our discretion) without extra charge; no refund will be given for this reason.</li>
+        </ul>
+      </section>
+
+      <!-- 2 -->
+      <section id="products" class="policy-card">
+        <div class="card-head">
+          <span class="num">02</span>
+          <div>
+            <p class="eyebrow">Product-specific return policy</p>
+            <h2>Products &amp; Spiritual Items</h2>
+          </div>
         </div>
-        <div class="contact-card">
-          <div class="label">Customer Care Phone / WhatsApp</div>
-          <div class="value"><a href="tel:+919115717321">+91-9115717321</a> · <a href="https://wa.me/919115717321">WhatsApp</a></div>
+        <ul>
+          <li><span class="term">Eligibility Varies From Product to Product:</span> Return and refund eligibility for physical products sold on <strong>Astrowala.com</strong>—including gemstones, rudraksha, yantras, malas, bracelets, idols, puja samagri, incense/dhoop, or other spiritual/lifestyle items—<strong>varies depending on the specific product</strong>.</li>
+          <li><span class="term">Check Product Page Before Ordering:</span> Please check the individual product listing prior to purchase to verify whether that specific item is marked <strong>Returnable</strong> or <strong>Non-Returnable</strong> (or subject to special conditions).</li>
+          <li><span class="term">Categories That Are Generally Non-Returnable:</span> Unless an item arrives damaged, defective, or incorrect and is backed by valid unboxing video proof (see <a href="#unboxing">Section 3</a>), the following items are <strong>non-returnable</strong>:
+            <ol>
+              <li>Products explicitly marked <strong>"Non-Returnable"</strong> on the product page;</li>
+              <li>Items that have been <strong>energized, consecrated, abhishekam-performed, or customized/personalized</strong> for a specific person, birth detail, name, or intention;</li>
+              <li><strong>Opened, used, worn, washed, altered, or tampered</strong> items, or items where protective seals/packaging have been broken;</li>
+              <li><strong>Consumable, perishable, or hygiene-sensitive items</strong> (such as oils, tilak/sindoor, incense, herbs, camphor, or food/puja offerings); and</li>
+              <li><strong>Discounted, clearance, or promotional final-sale items</strong> (if designated as final sale at checkout).</li>
+            </ol>
+          </li>
+          <li><span class="term">Conditions for Eligible ("Returnable") Products:</span> Where a product is explicitly eligible for return:
+            <ul>
+              <li>The return request must be raised within <strong>3 to 5 calendar days</strong> from the date of delivery (as recorded by the courier tracking log).</li>
+              <li>The item must be <strong>completely unused, unworn, unwashed, scratch-less, non-broken and unaltered</strong>, in its <strong>original condition</strong> with all original tags, certificates/lab reports (if supplied), manuals, pouches, boxes, and freebies/complimentary gifts intact.</li>
+              <li>Returned items that fail physical quality inspection upon receipt may be rejected and sent back to you.</li>
+              <li>If a refund is approved for a product (if applicable), the refund will be issued only once the product reaches our warehouse and passes quality checks.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3 -->
+      <section id="unboxing" class="policy-card">
+        <div class="card-head">
+          <span class="num">03</span>
+          <div>
+            <p class="eyebrow">Required for all claims</p>
+            <h2>Mandatory Unboxing Video Requirement</h2>
+          </div>
         </div>
-        <div class="contact-card">
-          <div class="label">Business / Registered Address</div>
-          <div class="value">Shop No. 4, City Square Building, Lower Ground Floor, Near Kesar Petrol Pump, Jalandhar City – 144003</div>
+        <ul>
+          <li><span class="term">Strict Requirement:</span> A <strong>clear, continuous, unedited unboxing video is mandatory</strong> if a customer wishes to make <strong>any claim</strong> regarding an order—including claims for:
+            <ul>
+              <li>Physical damage or breakage during transit;</li>
+              <li>Missing items or incomplete parcel contents;</li>
+              <li>Wrong product, wrong variant, or wrong item delivered; or</li>
+              <li>Any other delivery discrepancy.</li>
+            </ul>
+          </li>
+          <li><span class="term">Mandatory Standards for the Unboxing Video:</span> To be accepted as valid proof, the video must meet all of the following criteria:
+            <ol>
+              <li><strong>Recorded From Start to Finish:</strong> Must be filmed continuously from before the outer package is opened until the entire contents are fully revealed—<strong>no cuts, pauses, edits, speed-ups, or post-recording splicing</strong>.</li>
+              <li><strong>Intact Outer Packaging Shown First:</strong> Must clearly show the sealed outer parcel/box/mailer from all sides before opening, with the <strong>shipping label, tracking/airway bill number, and intact tamper seals</strong> clearly legible.</li>
+              <li><strong>Clear View of Contents &amp; Issue:</strong> Must show the seal being cut/opened and clearly display every item inside, including any damage, defect, or discrepancy in real time.</li>
+            </ol>
+          </li>
+          <li><span class="term">Claims Without a Valid Unboxing Video:</span> Any claim, refund request, or replacement request submitted <strong>without a proper, continuous unboxing video</strong> (or with suspiciously edited/incomplete footage) <strong>may be summarily rejected</strong>.</li>
+          <li><span class="term">Claim Reporting Window:</span> All unboxing video claims must be reported within <strong><span class="placeholder">[Insert Timeframe, e.g., 24 to 48]</span> hours</strong> of delivery, along with your <strong>Order ID</strong>, clear photographs (if helpful), and the full unboxing video.</li>
+        </ul>
+      </section>
+
+      <!-- 4 -->
+      <section id="warranty" class="policy-card">
+        <div class="card-head">
+          <span class="num">04</span>
+          <div>
+            <p class="eyebrow">Disclaimer</p>
+            <h2>No Guarantee or Warranty</h2>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+        <ul>
+          <li><span class="term">No Product Guarantee or Warranty:</span> <strong>Astrowala.com provides NO guarantee, warranty, representation, or assurance of any kind</strong>—whether express, implied, statutory, or otherwise—for any product sold on the website.</li>
+          <li><span class="term">No Commercial or Performance Warranty:</span> We do not offer manufacturer/commercial warranties, longevity guarantees, color/clarity/grain guarantees (beyond natural variation inherent in natural/handcrafted materials), or replacement guarantees after delivery unless explicitly stated in writing by us.</li>
+          <li><span class="term">No Guarantee of Spiritual, Astrological, or Life Outcomes:</span> Gemstones, rudraksha, yantras, malas, and spiritual items are offered in alignment with traditional astrological and devotional practices. We make <strong>no guarantee or promise</strong> regarding specific results in career, finance, wealth, business, health, relationships, peace of mind, or worldly outcomes. Nothing on <strong>Astrowala.com</strong> constitutes medical, legal, financial, or psychiatric advice.</li>
+        </ul>
+      </section>
+
+      <!-- 5 -->
+      <section id="cancellations" class="policy-card">
+        <div class="card-head">
+          <span class="num">05</span>
+          <div>
+            <p class="eyebrow">Orders &amp; payments</p>
+            <h2>Order Cancellations &amp; Refund Processing</h2>
+          </div>
+        </div>
+        <ul>
+          <li><span class="term">Order Cancellation Before Dispatch:</span> Requests to cancel a product order may be considered only if the order has <strong>not yet been packed or handed over to the courier partner</strong>. Once dispatched, orders cannot be cancelled mid-transit; any return thereafter is governed by <a href="#products">Sections 2</a> and <a href="#unboxing">3</a>.</li>
+          <li><span class="term">Refund Method &amp; Timeline:</span> When a refund is approved under a valid returnable product policy or an approved claim with mandatory unboxing video verification:
+            <ul>
+              <li>Refunds are issued solely to the <strong>original payment method</strong> used at checkout (UPI, card, net banking, wallet, etc.), unless otherwise agreed in writing.</li>
+              <li>Approved refunds are typically initiated within <strong>5 to 10 business days</strong> after receipt and inspection of the returned item or verification of the claim. Actual credit reflection in your bank/payment account depends on your bank or payment gateway processing times.</li>
+            </ul>
+          </li>
+          <li><span class="term">Non-Refundable Charges:</span> Delivery/shipping charges, cash-on-delivery (COD) handling fees (if any), payment gateway fees, GST, transaction fees, UPI charges and return shipping costs (where applicable) may be deducted or non-refundable, as communicated during claim or return resolution.</li>
+        </ul>
+      </section>
+
+      <!-- 6 -->
+      <section id="law" class="policy-card">
+        <div class="card-head">
+          <span class="num">06</span>
+          <div>
+            <p class="eyebrow">Jalandhar courts</p>
+            <h2>Governing Law &amp; Exclusive Jurisdiction</h2>
+          </div>
+        </div>
+        <ul>
+          <li><span class="term">Governing Law:</span> This Policy, all consultations and product transactions on <strong>Astrowala.com</strong>, and any dispute or claim arising out of or relating to them shall be governed by and construed in accordance with the <strong>laws of India</strong>.</li>
+          <li><span class="term">Exclusive Jurisdiction at Jalandhar:</span> All legal proceedings, claims, suits, or disputes arising out of or connected with <strong>Astrowala.com</strong>, its services, or its products shall be subject to the <strong>exclusive jurisdiction of the competent courts located at Jalandhar, Punjab, India</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- 7 -->
+      <section id="contact" class="policy-card">
+        <div class="card-head">
+          <span class="num">07</span>
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Policy Updates &amp; Contact Information</h2>
+          </div>
+        </div>
+        <ul>
+          <li><span class="term">Amendments:</span> We reserve the right to update, modify, or revise this Policy at any time without prior individual notice. The updated version takes effect upon posting on <strong>Astrowala.com</strong> with the revised "Last Updated" date.</li>
+          <li><span class="term">Contact Details for Support &amp; Claims:</span></li>
+        </ul>
+        <div class="contact">
+          <div class="contact-card">
+            <div class="label">Brand / Website</div>
+            <div class="value"><a href="https://astrowala.com/">Astrowala.com</a></div>
+          </div>
+          <div class="contact-card">
+            <div class="label">Support Email</div>
+            <div class="value"><a href="mailto:astrowala3@gmail.com">astrowala3@gmail.com</a></div>
+          </div>
+          <div class="contact-card">
+            <div class="label">Customer Care Phone / WhatsApp</div>
+            <div class="value"><a href="tel:+919115717321">+91-9115717321</a> · <a href="https://wa.me/919115717321">WhatsApp</a></div>
+          </div>
+          <div class="contact-card">
+            <div class="label">Business / Registered Address</div>
+            <div class="value">Shop No. 4, City Square Building, Lower Ground Floor, Near Kesar Petrol Pump, Jalandhar City – 144003</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
 
-<footer>© Astrowala.com · All rights reserved.</footer>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="https://astrowala.com/" aria-label="Astrowala home">
+      <img src="https://astrowala.com/assets/brand/cropped-logo-for-website.png" alt="Astrowala">
+    </a>
+    <p>© Astrowala.com · All rights reserved. · <a href="mailto:astrowala3@gmail.com">astrowala3@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('primary-navigation');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Highlight the current section in the table of contents
+  const links = [...document.querySelectorAll('.toc a')];
+  const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove('is-active'));
+        byId[e.target.id]?.classList.add('is-active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+</script>
 
 </body>
 </html>
